@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-festive-red: #D62839;
+  --color-festive-red-dark: #AE1B29;
+  --color-festive-gold: #D99B00;
+  --color-festive-gold-bright: #F5B700;
+  --color-festive-navy: #0F1D3A;
+  --color-festive-navy-soft: #1E335A;
+  --color-festive-snow: #F4F7FB;
+  --color-festive-frost: #E6EDF6;
+  --color-festive-emerald: #0E7C5B;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background-color: #F4F7FB;
+    color: #0F1D3A;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.min-h-dvh-safe {
+  min-height: 100dvh;
+}
+
+.bg-winter-canvas {
+  background-color: #F4F7FB;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(214, 40, 57, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 8%, rgba(245, 183, 0, 0.12) 0%, transparent 38%),
+    radial-gradient(circle at 50% 92%, rgba(15, 29, 58, 0.06) 0%, transparent 50%);
+}
+
+/* Snowflakes falling */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10dvh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.78;
+  }
+  90% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(var(--drift, 24px), 108dvh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  z-index: 1;
+  color: #FFFFFF;
+  text-shadow: 0 1px 4px rgba(15, 29, 58, 0.18);
+  animation: snowfall var(--duration, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Confetti explosion on correct answer */
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 0px), var(--ty, 360px), 0) rotate(var(--rot, 540deg)) scale(0.75);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: 18%;
+  left: 50%;
+  pointer-events: none;
+  z-index: 50;
+  border-radius: 3px;
+  animation: confetti-fall var(--dur, 1.4s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Playful animations */
+@keyframes santa-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1deg);
+  }
+}
+
+@keyframes santa-celebrate {
+  0% {
+    transform: scale(0.88) translateY(8px);
+  }
+  30% {
+    transform: scale(1.08) translateY(-10px) rotate(-3deg);
+  }
+  55% {
+    transform: scale(1.04) translateY(-4px) rotate(3deg);
+  }
+  80% {
+    transform: scale(1.02) translateY(-6px) rotate(-1.5deg);
+  }
+  100% {
+    transform: scale(1) translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes santa-confused {
+  0% {
+    transform: rotate(0deg) translateX(0);
+  }
+  20% {
+    transform: rotate(-6deg) translateX(-6px);
+  }
+  40% {
+    transform: rotate(6deg) translateX(6px);
+  }
+  60% {
+    transform: rotate(-4deg) translateX(-4px);
+  }
+  80% {
+    transform: rotate(3deg) translateX(3px);
+  }
+  100% {
+    transform: rotate(0deg) translateX(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes combo-pulse {
+  0% {
+    transform: scale(0.75) rotate(-5deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.16) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes screen-shake-happy {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(0, -4px, 0);
+  }
+  50% {
+    transform: translate3d(0, 2px, 0);
+  }
+  75% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes visor-shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-santa-float {
+  animation: santa-float 3.8s ease-in-out infinite;
+}
+
+.animate-santa-celebrate {
+  animation: santa-celebrate 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-santa-confused {
+  animation: santa-confused 0.6s ease-in-out forwards;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-combo-pulse {
+  animation: combo-pulse 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-happy-bounce {
+  animation: screen-shake-happy 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-visor-shimmer {
+  animation: visor-shimmer 2.4s ease-in-out infinite;
+}
+
+/* Custom accessible scrollbars */
+.soft-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 29, 58, 0.18);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .confetti-piece,
+  .animate-santa-float,
+  .animate-santa-celebrate,
+  .animate-santa-confused,
+  .animate-pop-in,
+  .animate-combo-pulse,
+  .animate-happy-bounce,
+  .animate-visor-shimmer {
+    animation: none !important;
+    transition: none !important;
+  }
+}
